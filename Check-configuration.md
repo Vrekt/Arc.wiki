@@ -13,6 +13,7 @@ If the players violation level is above this number the check will cancel.
 
 #### If this check should notify player violations
 If a player fails the check players with the appropriate permissions will be notified. 
+
 `notify: true`
 
 #### When to start notifying.
