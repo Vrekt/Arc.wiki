@@ -29,15 +29,19 @@ For example: 4, 8, 12, 16, 20, etc.
 `notify-every: 1`
 
 #### If the check should ban players.
+
 `ban: true`
 
 #### The violation level at which to ban players.
 If their violation level is greater than this number the player will be banned.
+
 `ban-level: 50`
 
 #### If this check should kick players.
+
 `kick: true`
 
 #### The level at which to kick players.
 If their violation level is greater than this number the player will be kicked.
-kick-level: 20
+
+`kick-level: 20`
