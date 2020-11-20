@@ -52,19 +52,19 @@ If their violation level is greater than this number the player will be kicked.
 `default: 0.099`
 
 A higher value will make this check more strict.
-
+```
 `difference` - If a players current vertical minus their last vertical is less than this, the check will flag.
 `default: 0.05`
-
 A higher value will make this check more strict.
-
+```
+```
 `max-similar-vertical-allowed` - The amount of times a similar vertical can be used.
 `default: 5`
-
 A smaller value will make this check more strict.
-
+```
+```
 `max-no-vertical-allowed` - The amount of times a player can have no vertical distance.
 `default: 3`
-
 A higher value will make this check more relaxed.
+```
 
