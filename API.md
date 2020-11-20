@@ -47,3 +47,16 @@ Here you can retrieve certain actions like if the result was to ban, kick, notif
         }
     }
 ```
+
+# Accessing data
+
+### MovingData
+```MovingData.get(player)```
+
+### PacketData
+```PacketData.get(player)```
+
+Other types will also follow the same format.
+
+
+
