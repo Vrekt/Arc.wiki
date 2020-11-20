@@ -68,3 +68,25 @@ A smaller value will make this check more strict.
 A higher value will make this check more relaxed.
 ```
 
+# MorePackets
+```
+*max-flying-packets* - The max allowed flying packets every second before flagging.
+*default: 30*
+A lower value will make this check more strict.
+```
+```
+*max-position-packets* - The max allowed position packets every second before flagging.
+*default: 30*
+A lower value will make this check more strict.
+```
+```
+*max-packets-kick* - The max packets allowed every second before kicking.
+*default: 50*
+```
+
+# NoFall
+```
+*tolerance* - If the players expected fall distance versus the clients is greater than this the check will flag.
+*default: 0.1* 
+A higher value will make this check more relaxed.
+```
