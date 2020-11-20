@@ -47,11 +47,11 @@ If their violation level is greater than this number the player will be kicked.
 `kick-level: 20`
 
 # Criticals
-
-`distance` - If a player uses a critical hit below or equal to this distance, the check will flag.
-`default: 0.099`
-
+```
+*distance* - If a player uses a critical hit below or equal to this distance, the check will flag.
+*default: 0.099*
 A higher value will make this check more strict.
+```
 ```
 `difference` - If a players current vertical minus their last vertical is less than this, the check will flag.
 `default: 0.05`
