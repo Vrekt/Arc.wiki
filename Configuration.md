@@ -1,3 +1,9 @@
+This page includes the raw configuration with all the comments.
+
+* Please use `&` as the symbol for chat colors, any other symbols will not work.
+* Parameters must use `%`
+
+
 ```
 # The global kick message. Players will see this message when kicked.
 # Valid parameters:
