@@ -1,62 +1,55 @@
-Arc has a very basic API that is still WIP. But still, alot of data and things can still be accessed.
+Everything within the API is will work-in-progress and subject to change at anytime!
 
-# Events
+# PlayerViolationEvent
+`PlayerViolationEvent` is invoked when a player violates a check. 
 
-### PlayerViolationEvent
-
-`PlayerViolationEvent` is invoked when a player violates a check. Here you can receive the check failed, the violation level and information.
+Here you can receive the check failed, the violation level and information.
 
 ```java
     @EventHandler
-    private void onViolation(PlayerViolationEvent event) {
-        final var player = event.getPlayer();
-        final var check = event.checkFailed();
+    private void onPlayerViolation(PlayerViolationEvent event) {
+        final Player player = event.getPlayer();
+        final CheckType check = event.checkFailed();
+        final CheckResult result = event.result();
 
-        log.print("Player: " + player.getName() + " failed " + check.getName() + " in category " + check.category() + " with level " + event.violationLevel());
-        log.debug("Information: " + event.information());
+        myLogger.info("Player violation: " + player.getName() + " with check " + check.getName());
+        myLogger.info("Information: " + result.information());
 
-        if (player.didSomething()) {
-            event.setCancelled(true);
+        if (check == CheckType.JESUS) {
+            if (someCustomCheckForMyPlugin()) event.setCancelled(true);
         }
-
     }
 ```
 
-### PostPlayerViolationEvent
-
+# PostPlayerViolationEvent
 `PostPlayerViolationEvent` is invoked after the violation has been processed. 
 
 Here you can retrieve certain actions like if the result was to ban, kick, notify, etc.
 
 ```java
     @EventHandler
-    private void onPostViolation(PostPlayerViolationEvent event) {
-        final var player = event.getPlayer();
-        final var check = event.checkFailed();
-        
-        if(event.result().cancel()) {
-            log.debug("Cancel");
-        }
-        
-        if(event.result().kick()) {
-            log.debug("kicked")
-        }
-        
-        if(event.result().ban()) {
-            log.debug("banning")
+    private void onPostPlayerViolation(PostPlayerViolationEvent event) {
+        final Player player = event.getPlayer();
+        final ViolationResult result = event.result();
+        if (result.ban() || result.kick()) {
+            Arc.arc().getLogger().info("Player " + player.getName() + " will be disconnected for " + event.checkFailed().getName());
         }
     }
 ```
 
-# Accessing data
+# PlayerBanEvent
+`PlayerBanEvent` is invoked before a player is set to be banned for violating a check.
 
-### MovingData
-```MovingData.get(player)```
+Here you can retrieve the ban delay, the ban date and the raw check object.
+```java
+    @EventHandler
+    private void onPlayerBan(PlayerBanEvent event) {
+        event.setCancelled(true);
+        handleMyCustomBanPlugin();
+    }
+```
 
-### PacketData
-```PacketData.get(player)```
 
-Other types will also follow the same format.
 
 
 
