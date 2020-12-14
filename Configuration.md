@@ -1,62 +1,91 @@
-# Configuration overview
+```
+# The global kick message. Players will see this message when kicked.
+# Valid parameters:
+# - %check%
+global-kick-message: "&cYou have been kicked for %check%"
 
-#### The message to display when a player has been kicked.
-`kick-message: '&cYou have been kicked.'`
+# The global kick delay in seconds.
+global-kick-delay: 0
 
-Valid parameters for this option are:
-- %check% = gets replaced with the check name they were kicked for.
+# The message to send to players with the permission `arc.violations`
+# Valid parameters:
+# - %prefix% - the prefix
+# - %player% - The player name
+# - %check% - The check name
+# - %time% - The time banned for
+global-violations-kick-message: "%prefix% &9%player%&f will be kicked for &c%check%&f in &c%time%&f seconds."
 
-#### The amount of time to wait before kicking a player, in seconds.
-`kick-delay: 0`
-#### The message to display when a player has been banned.
-`ban-message: '&cYou have been banned for %check%'`
+# The global ban message. Players will see this message when banned.
+# Valid parameters
+# - %check%
+global-ban-message: "&cYou have been banned for %check%"
 
-Valid parameters for this option are:
-- %check% = gets replaced with the check name they were banned for.
+# The global ban delay in seconds.
+global-ban-delay: 0
 
-#### The amount of time to wait before banning a player, in seconds.
-`ban-delay: 0`
-#### The ban type, either by IP or NAME.
-`ban-type: NAME`
+# The global ban type.
+# Valid parameters:
+# - NAME
+# - IP
+global-ban-type: NAME
 
-Valid options are:
-- IP
-- NAME
+# The global ban length type.
+# Valid parameters:
+# - DAYS - Days
+# - YEARS - Years
+# - PERM - Permanent
+global-ban-length-type: DAYS
 
-#### How long the player should be banned for.
-`ban-length-type: DAYS`
+# How long a player should be banned for.
+global-ban-length: 30
 
-Valid options are:
-- DAYS
-- YEARS
-- PERM = permanently.
+# If the ban should be broadcasted.
+global-broadcast-ban: false
 
-#### The ban length, ignore this if the `ban-length-type` is `PERM`.
-`ban-length: 30`
+# The message to broadcast if `global-broadcast-ban` is `true`
+# Valid parameters:
+# - %prefix% - The prefix
+# - %player% - The player name
+# - %check% - The check name
+# - %time% - The time banned for
+# - %type% - Days, Years, Permanent
+# Example: Skiddin(%player% was banned for Speed(%check%) for 30(%time%) days(%type%)
+global-broadcast-ban-message: "%prefix% &c%player% was banned for %check% for %time% %type%"
 
-#### If bans should be broadcasted to all players.
-`broadcast-ban: false`
+# The message to send to players with the permission `arc.violations`
+# Valid parameters:
+# - %prefix% - the prefix
+# - %player% - The player name
+# - %check% - The check name
+# - %time% - The time banned for
+global-violations-ban-message: "%prefix% &9%player%&f will be banned for &c%check%&f in &c%time%&f seconds."
 
-#### The message to broadcast to players if `broadcast-ban` is `true`.
-`broadcast-ban-message: '&c%player% was banned for %check%'`
+# If check timings should be enabled.
+enable-check-timings: true
 
-Valid parameters for this option are:
-- %player% = gets replaced with the players name.
-- %check% = gets replaced with the check name they were banned for.
+# If the TPS helper should be enabled.
+enabled-tps-helper: true
 
-#### When enabled, Arc will optimize or disable some checks in an attempt to improve TPS.
-`tps-helper: true`
+# If the TPS drops below this amount TPS helper will engage.
+tps-helper-limit: 17
 
+# The message to display when a violation occurs
+# Valid parameters:
+# - %prefix% - the prefix
+# - %player% - The player name
+# - %check% - The check name
+# - %level% - the violation level
+violation-notify-message: "%prefix% &9%player%&f has violated check &c%check%&8(&c%level%&8)&7"
 
-#### When the TPS drops below this number, Arc will enable TPS helper if `tps-helper` is `true`.
-`tps-lower-limit: 17`
+# The message to display when the sender has no permission for the /arc command.
+arc-command-no-permission-message: "Unknown command. Type /help for help."
 
-#### The message to display when a player violates a check.
-`violation-notify-message: '&8[&cArc&8] &9%player%&f has violated check &c%check%&8(&c%level%&8)&7
-  [%information%]'`
+# The prefix to show in chat.
+arc-prefix: "&8[&cArc&8]"
 
-Valid parameters for this option are:
-- %player% = gets replaced with the players name.
-- %check% = gets replaced with the check name they violated.
-- %level% = their violation level for that check.
-- %information% = extra debug information.
+# The amount of time after a player leaves their violation data will be removed, in minutes.
+violation-data-timeout: 30
+
+# If the event API should be enabled.
+enable-event-api: true
+```
