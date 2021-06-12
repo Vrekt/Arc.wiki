@@ -49,7 +49,19 @@ Here you can retrieve the ban delay, the ban date and the raw check object.
     }
 ```
 
+# PlayerExemptionCheckEvent
+`PlayerExemptionCheckEvent` is invoked when Arc internally checks if a player is exempt.
 
+Therefore, you can set the exemption status.
+
+```java
+    private void onExemptionCheck(PlayerExemptionCheckEvent event) {
+        if (event.check() == CheckType.FLIGHT && event.subType() == CheckSubType.FLIGHT_BOATFLY) {
+            // I have a boat-fly plugin :)
+            event.isExempt(false);
+        }
+    }
+```
 
 
 
