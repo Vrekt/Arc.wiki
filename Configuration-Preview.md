@@ -2,6 +2,23 @@ This page attempts to document the various configuration values.
 
 In most cases, you can already find documentation for the relevant configuration value in the check class.
 
+# Versioning
+Some checks have different check methods for different versions.
+
+In the configuration, these are labeled as `version-x-x-x`. For example: `version-1-8-8` which represents 1.8.8.
+
+So in turn, this allows you have different values based on what works for you on the server version.
+
+# Notify
+
+The value `notify-every` allows you to configure how often a check will notify of a violation.
+
+This number must be an even number. When the players violation level is divisible by the provided number, it will notify.
+
+For example `notify-every: 1`, will notify every time.
+
+For example `notify-every: 4`, will notify every x4 violations, so (4) (8) (12) (16) (20)... etc.
+
 ```java
 # The global kick message. Players will see this message when kicked.
 # Valid parameters:
